@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Janani R | UI/UX Designer &amp; Content Creator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        surface: '#121212',
+                        card: '#18181B',
+                        accent: 'var(--accent-color, #F59E0B)',
+                        accentSoft: 'var(--accent-soft, rgba(245, 158, 11, 0.14))',
+                        violetAccent: '#7C3AED',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-60: #0A0A0A;
+            --surface-30: #141414;
+            --accent-10: #F59E0B;
+            --accent-color: #F59E0B;
+            --accent-soft: rgba(245, 158, 11, 0.14);
+            --accent-glow: rgba(245, 158, 11, 0.35);
+            --secondary-accent: #7C3AED;
+        }
+
+        body {
+            background-color: var(--bg-60, #0A0A0A);
+            color: #F4F4F5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 15% 15%, var(--accent-soft), transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(124, 58, 237, 0.10), transparent 45%),
+                radial-gradient(circle at 50% 85%, var(--accent-soft), transparent 45%);
+        }
+
+        .glass-card {
+            background: color-mix(in srgb, var(--surface-30, #18181B) 82%, transparent);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -10px var(--accent-glow);
+        }
+
+        .text-accent-dynamic { color: var(--accent-color); }
+        .bg-accent-dynamic { background-color: var(--accent-color); }
+        .border-accent-dynamic { border-color: var(--accent-color); }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #0A0A0A;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 25px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, rgba(245,158,11,0.15) 25%, rgba(245,158,11,0.45) 50%, rgba(245,158,11,0.15) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 3.5s infinite linear;
+        }
+
+        .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+        .modal-open { overflow: hidden; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+    <!-- Ambient Background Lighting -->
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-[#0A0A0A]/85 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-accent-dynamic flex items-center justify-center text-[#0A0A0A] font-display font-extrabold text-lg shadow-lg transition-transform group-hover:scale-105 shrink-0">
+                    J
+                </div>
+                <div class="leading-tight whitespace-nowrap">
+                    <span class="font-display font-bold text-white text-base tracking-tight block">Janani R</span>
+                    <span class="text-[10px] uppercase tracking-widest text-zinc-400 block">UI/UX &amp; Creator</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-zinc-400 whitespace-nowrap">
+                <a href="#projects" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Case Studies</a>
+                <a href="#flyers" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Flyers</a>
+                <a href="#video-showcase" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Video Editing</a>
+                <a href="#about" class="hover:text-white transition-colors whitespace-nowrap shrink-0">About</a>
+                <a href="#color-studio" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Color Studio</a>
+                <a href="#contact" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <button onclick="openInboxDrawer()" class="relative px-3 sm:px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 flex items-center gap-2 transition-all whitespace-nowrap shrink-0">
+                    <i data-lucide="inbox" class="w-4 h-4 text-accent-dynamic shrink-0"></i>
+                    <span class="hidden sm:inline">Admin Inbox</span>
+                    <span id="inboxBadge" class="w-5 h-5 rounded-full bg-accent-dynamic text-[#0A0A0A] text-[10px] font-bold flex items-center justify-center shrink-0">0</span>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-xl btn-primary text-xs sm:text-sm items-center gap-1.5 whitespace-nowrap shrink-0">
+                    Hire Me
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-200 shrink-0">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-[#121212] border-t border-white/10 px-4 py-4 space-y-2">
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-white/5">Case Studies</a>
+            <a href="#flyers" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-white/5">Flyers Gallery</a>
+            <a href="#video-showcase" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-white/5">Video Editing (DaVinci)</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-white/5">About &amp; Resume</a>
+            <a href="#color-studio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-white/5">Color Studio</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-accent-dynamic bg-white/5">Hire Me / Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Open for UI/UX Internships &amp; Freelance Projects
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-white">
+                        Hi, I’m <span class="text-accent-dynamic">Janani R</span><br />
+                        <span class="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
+                            UI/UX Designer &amp; Content Creator
+                        </span>
+                    </h1>
+
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        B.E. Computer Science student at <span class="text-zinc-200 font-medium">Nandha Engineering College</span> crafting intuitive mobile apps, clean web experiences, eye-catching event flyers, and cinematic jewellery reels in <span class="text-zinc-200 font-medium">DaVinci Resolve</span>.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl btn-primary text-sm flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            View Projects
+                        </a>
+                        <button onclick="downloadResumeSummary()" class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-semibold flex items-center gap-2 transition-all">
+                            <i data-lucide="download" class="w-4 h-4 text-accent-dynamic"></i>
+                            Download Resume
+                        </button>
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl bg-violetAccent/15 hover:bg-violetAccent/25 border border-violetAccent/40 text-violet-200 text-sm font-semibold flex items-center gap-2 transition-all">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            Hire Me
+                        </a>
+                    </div>
+
+                    <!-- Social Links (Plain Anchor Buttons) -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-4">
+                        <a href="https://linkedin.com/in/janani-ramakrishnan-b5725232a" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#121212] hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 flex items-center gap-2 transition-colors">
+                            <i data-lucide="linkedin" class="w-3.5 h-3.5 text-sky-400"></i> LinkedIn
+                        </a>
+                        <a href="https://behance.net/jananiramakri" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#121212] hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 flex items-center gap-2 transition-colors">
+                            <i data-lucide="palette" class="w-3.5 h-3.5 text-accent-dynamic"></i> Behance
+                        </a>
+                        <a href="https://github.com/jananirjanani09-cyber" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#121212] hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 flex items-center gap-2 transition-colors">
+                            <i data-lucide="github" class="w-3.5 h-3.5 text-zinc-200"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Portrait Avatar with Upload Feature -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1.5 rounded-[2.2rem] bg-gradient-to-tr from-amber-500 via-violet-600 to-amber-400 opacity-50 blur-xl group-hover:opacity-80 transition duration-500"></div>
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-[2rem] bg-[#141416] border border-white/15 overflow-hidden flex items-center justify-center shadow-2xl">
+                            <img id="profileImagePreview" src="" alt="Janani R Portrait" class="w-full h-full object-cover object-top hidden" />
+                            <div id="profilePlaceholder" class="flex flex-col items-center justify-center text-center p-6 space-y-3">
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-500/20 to-violet-600/20 border border-amber-500/40 flex items-center justify-center">
+                                    <span class="font-display font-extrabold text-4xl text-accent-dynamic">JR</span>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-white text-lg">Janani R</p>
+                                    <p class="text-xs text-zinc-400">Upload your photo below to preview</p>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs">
+                                <span class="text-zinc-200 font-medium flex items-center gap-1.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-accent-dynamic"></i> Tirupur, TN
+                                </span>
+                                <span class="text-amber-400 font-semibold">CGPA 8.5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for="photoUploadInput" class="mt-5 cursor-pointer px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-medium text-zinc-200 flex items-center gap-2 transition-all">
+                        <i data-lucide="camera" class="w-4 h-4 text-accent-dynamic"></i>
+                        Upload Your Photo (Instant Preview)
+                        <input id="photoUploadInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FEATURED UI/UX CASE STUDIES & PROJECTS -->
+        <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-accent-dynamic font-semibold">Selected Work</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Featured Case Studies &amp; Projects</h2>
+                </div>
+                <p class="text-sm text-zinc-400 max-w-md">Click any project card to explore the problem statement, design process, color palette, and UI highlights.</p>
+            </div>
+
+            <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Projects injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. CREATIVE FLYERS & POSTERS GALLERY -->
+        <section id="flyers" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-accent-dynamic font-semibold">Graphic Design</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">College Event Flyers &amp; Posters</h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="flyerFilters">
+                    <button onclick="renderFlyers('All')" class="flyer-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-accent-dynamic text-[#0A0A0A] transition-all">All</button>
+                    <button onclick="renderFlyers('Figma')" class="flyer-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">Figma</button>
+                    <button onclick="renderFlyers('Canva')" class="flyer-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">Canva</button>
+                    <button onclick="renderFlyers('Photoshop')" class="flyer-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">Photoshop</button>
+                </div>
+            </div>
+
+            <div id="flyersGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Flyers injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- 4. VIDEO EDITING & JEWELLERY SHOWCASE (DAVINCI RESOLVE) -->
+        <section id="video-showcase" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left: Stylized 9:16 Sample Video Player Preview -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div onclick="openVideoModal()" class="cursor-pointer group relative w-full max-w-[290px] aspect-[9/15] rounded-[2.2rem] bg-gradient-to-br from-[#2b1a07] via-[#120b03] to-[#1a0f24] border-2 border-amber-500/40 shadow-[0_25px_60px_-15px_rgba(245,158,11,0.3)] overflow-hidden flex flex-col justify-between p-6 text-center transition-transform hover:scale-[1.02]">
+                            <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                                <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/50 border border-white/10">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> DaVinci Resolve
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">4K</span>
+                            </div>
+
+                            <div class="flex flex-col items-center my-auto space-y-4">
+                                <div class="w-24 h-24 rounded-full gold-shimmer border border-amber-400/50 flex items-center justify-center float-slow shadow-[0_0_30px_rgba(245,158,11,0.35)]">
+                                    <i data-lucide="gem" class="w-11 h-11 text-amber-300"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-extrabold text-white text-2xl leading-tight">Royal Gold &amp; Bridal Collection</h3>
+                                    <p class="text-xs text-amber-300 font-medium mt-1">Luxury AI Marketing Reel</p>
+                                </div>
+                                <div class="w-14 h-14 rounded-full bg-accent-dynamic text-[#0A0A0A] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                    <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                                    <div class="h-full w-2/5 bg-gradient-to-r from-amber-500 to-violet-500 rounded-full"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-zinc-400 font-mono">
+                                    <span>00:12 / 00:30</span>
+                                    <span>Click to Play Sample Reel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Video Editing Breakdown -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+                            <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Content Creator &amp; AI Marketing Producer
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                            Jewellery Promotional Reels — <span class="text-accent-dynamic">DaVinci Resolve</span>
+                        </h2>
+                        <p class="text-zinc-400 leading-relaxed">
+                            Creating luxury promotional videos and AI marketing reels for a jewellery brand. Crafted with rich gold color grading, seamless transitions, beat-synced sound design, and high-retention pacing.
+                        </p>
+
+                        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                                <i data-lucide="sliders" class="w-5 h-5 text-accent-dynamic mb-2"></i>
+                                <h4 class="font-display font-bold text-white text-sm">Color Grading</h4>
+                                <p class="text-xs text-zinc-400 mt-1">Rich warm gold LUTs &amp; balanced highlights in DaVinci Resolve.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                                <i data-lucide="zap" class="w-5 h-5 text-violet-400 mb-2"></i>
+                                <h4 class="font-display font-bold text-white text-sm">Transitions</h4>
+                                <p class="text-xs text-zinc-400 mt-1">Smooth match cuts &amp; speed ramps in Premiere Pro &amp; CapCut.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                                <i data-lucide="music" class="w-5 h-5 text-emerald-400 mb-2"></i>
+                                <h4 class="font-display font-bold text-white text-sm">Sound Design</h4>
+                                <p class="text-xs text-zinc-400 mt-1">Beat-matched audio, whooshes, and shimmer SFX.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="openVideoModal()" class="px-6 py-3 rounded-xl btn-primary text-sm flex items-center gap-2">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i> Open Sample Reel Preview
+                            </button>
+                            <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300">
+                                Tools: <span class="text-white font-semibold">DaVinci Resolve • Premiere Pro • CapCut • InShot</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ABOUT, EXPERIENCE, EDUCATION & SKILLS -->
+        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-accent-dynamic font-semibold">Journey</span>
+                        <h2 class="font-display font-extrabold text-3xl text-white mt-2">Experience &amp; Education</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl p-6 flex gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                                <i data-lucide="video" class="w-5 h-5 text-accent-dynamic"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-display font-bold text-white text-base">Freelance Content Creator &amp; AI Marketing Producer</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">Present</span>
+                                </div>
+                                <p class="text-sm text-zinc-400 mt-1">Jewellery Shop • Creating high-engagement reels, AI marketing visuals, and luxury color-graded promotional videos.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center shrink-0">
+                                <i data-lucide="pen-tool" class="w-5 h-5 text-violet-400"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-display font-bold text-white text-base">UI/UX Design Intern</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-zinc-300 text-[10px] font-semibold">14 Days</span>
+                                </div>
+                                <p class="text-sm text-zinc-400 mt-1">Bhogan mediaSoft • Hands-on experience in wireframing, prototyping, user-centered interface design, and color systems.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-5">
+                        <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-accent-dynamic"></i> Education
+                        </h3>
+                        <div class="space-y-4 border-l border-white/10 pl-5">
+                            <div class="relative">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent-dynamic"></span>
+                                <p class="font-semibold text-white text-sm">B.E. Computer Science and Engineering (2024–2028)</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Nandha Engineering College (Autonomous) • <span class="text-accent-dynamic font-semibold">CGPA: 8.5</span> (Up to 5th semester)</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                                <p class="font-semibold text-white text-sm">Higher Secondary Certificate (HSC) — 2023–2024</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Velavan Matric Higher Secondary School • <span class="text-zinc-200 font-semibold">89%</span></p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                                <p class="font-semibold text-white text-sm">SSLC — 2021–2022</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Velavan Matric Higher Secondary School • <span class="text-zinc-200 font-semibold">80%</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-white text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-5 h-5 text-accent-dynamic"></i> Design &amp; Technical Skills
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs font-medium">Figma</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">Canva</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">Adobe Photoshop</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-200 text-xs font-medium">DaVinci Resolve</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">Adobe Premiere Pro</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">CapCut</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">InShot</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">AI Tools Editing</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-medium">Content Creation</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs font-medium">Color Theory &amp; Psychology</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-white text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-accent-dynamic"></i> Achievements &amp; Certifications
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-zinc-300">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-dynamic shrink-0 mt-0.5"></i> Participated in Hackathon Event</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-dynamic shrink-0 mt-0.5"></i> UI/UX Design Course</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-dynamic shrink-0 mt-0.5"></i> Digital Marketing Webinar</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-dynamic shrink-0 mt-0.5"></i> NPTEL — Air Pollution and Control</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-dynamic shrink-0 mt-0.5"></i> NPTEL — Integrated Waste Management For a Smart City</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERACTIVE COLOR THEORY & 60-30-10 STUDIO -->
+        <section id="color-studio" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-1.5 text-center md:text-left">
+                    <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent-dynamic font-semibold">
+                        <i data-lucide="palette" class="w-4 h-4"></i> 60-30-10 Theme
+                    </span>
+                    <h3 class="font-display font-bold text-2xl text-white">Simple Accent Switcher</h3>
+                    <p class="text-sm text-zinc-400">
+                        Default Deep Black (<span class="font-mono text-zinc-300">#0A0A0A</span>) theme with your choice of accent color.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="setThemeAccent('#F59E0B', 'rgba(245, 158, 11, 0.14)', 'rgba(245, 158, 11, 0.35)', 'Amber / Gold')" class="px-4 py-2.5 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white flex items-center gap-2 transition-all">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#F59E0B]"></span>
+                        Amber Gold
+                    </button>
+                    <button onclick="setThemeAccent('#7C3AED', 'rgba(124, 58, 237, 0.14)', 'rgba(124, 58, 237, 0.35)', 'Electric Violet')" class="px-4 py-2.5 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white flex items-center gap-2 transition-all">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#7C3AED]"></span>
+                        Electric Violet
+                    </button>
+                    <button onclick="setThemeAccent('#10B981', 'rgba(16, 185, 129, 0.14)', 'rgba(16, 185, 129, 0.35)', 'Emerald')" class="px-4 py-2.5 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white flex items-center gap-2 transition-all">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#10B981]"></span>
+                        Emerald
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION & WORKING BACKEND FORM -->
+        <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs uppercase tracking-widest text-accent-dynamic font-semibold">Get In Touch</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Let’s build something memorable together.</h2>
+                    <p class="text-zinc-400 leading-relaxed">
+                        Send a message for UI/UX internships, freelance app/web designs, college event flyers, or DaVinci Resolve video editing projects. Messages are saved instantly in the <span class="text-white font-medium">Admin Inbox</span>.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center gap-3.5 text-sm text-zinc-300">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent-dynamic">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <span>+91 7200922024</span>
+                        </div>
+                        <div class="flex items-center gap-3.5 text-sm text-zinc-300">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent-dynamic">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <span>rjananijanani3@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-3.5 text-sm text-zinc-300">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent-dynamic">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <span>Tirupur - 641601, Tamil Nadu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-2">Your Name *</label>
+                                <input type="text" id="contactName" required placeholder="e.g., Karthik S" class="w-full px-4 py-3 rounded-xl bg-[#0A0A0A] border border-white/10 focus:border-accent-dynamic focus:outline-none text-sm text-white transition-colors" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-2">Email Address *</label>
+                                <input type="email" id="contactEmail" required placeholder="e.g., karthik@company.com" class="w-full px-4 py-3 rounded-xl bg-[#0A0A0A] border border-white/10 focus:border-accent-dynamic focus:outline-none text-sm text-white transition-colors" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-2">Project Type *</label>
+                            <select id="contactType" class="w-full px-4 py-3 rounded-xl bg-[#0A0A0A] border border-white/10 focus:border-accent-dynamic focus:outline-none text-sm text-white transition-colors">
+                                <option value="UI/UX Design Project">UI/UX Design Project</option>
+                                <option value="Internship Opportunity">Internship Opportunity</option>
+                                <option value="College Event Flyer / Poster">College Event Flyer / Poster</option>
+                                <option value="Jewellery Reel / Video Editing">Jewellery Reel / Video Editing (DaVinci)</option>
+                                <option value="Other Inquiry">Other Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-2">Project Details / Message *</label>
+                            <textarea id="contactMessage" rows="4" required placeholder="Tell me about your project timeline, goals, or role..." class="w-full px-4 py-3 rounded-xl bg-[#0A0A0A] border border-white/10 focus:border-accent-dynamic focus:outline-none text-sm text-white transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <button type="submit" class="px-6 py-3.5 rounded-xl btn-primary text-sm flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                            </button>
+                            <span id="formStatus" class="text-xs font-medium text-emerald-400 hidden"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-zinc-500">
+        <p>© 2026 <span class="text-zinc-300 font-semibold">Janani R</span> — UI/UX Designer &amp; Content Creator. Built with Deep Black &amp; Gold Aesthetic.</p>
+    </footer>
+
+    <!-- CASE STUDY MODAL -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-card rounded-3xl p-6 sm:p-8 border border-white/15">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="projectModalContent"></div>
+        </div>
+    </div>
+
+    <!-- VIDEO REEL MODAL -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="relative w-full max-w-lg glass-card rounded-3xl p-6 border border-amber-500/30">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="font-display font-bold text-white text-lg">Sample Jewellery Reel Preview</h3>
+                    <p class="text-xs text-amber-400">Edited in DaVinci Resolve • 4K Color Graded</p>
+                </div>
+                <button onclick="closeVideoModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="relative aspect-[9/14] max-h-[60vh] mx-auto rounded-2xl bg-gradient-to-br from-[#231705] via-[#0a0a0a] to-[#1a1026] border border-amber-500/40 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-28 h-28 rounded-full gold-shimmer border border-amber-400/50 flex items-center justify-center mb-6 float-slow">
+                    <i data-lucide="gem" class="w-14 h-14 text-amber-300"></i>
+                </div>
+                <p id="reelSceneText" class="font-display font-bold text-2xl text-white transition-all duration-500">Scene 1: Luxury Gold Intro</p>
+                <p id="reelSubText" class="text-xs text-amber-300 mt-2">Warm Kodak LUT • Soft Lens Flare • Beat Drop</p>
+                <div class="mt-8 w-full max-w-xs h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="reelProgress" class="h-full bg-amber-500 transition-all duration-700" style="width: 33%"></div>
+                </div>
+                <div class="mt-6 flex gap-3">
+                    <button onclick="cycleReelScene()" class="px-4 py-2 rounded-xl bg-amber-500 text-[#0A0A0A] text-xs font-bold">Next Scene</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN INBOX DRAWER -->
+    <div id="inboxDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeInboxDrawer()"></div>
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#121212] border-l border-white/10 p-6 flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                    <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                        <i data-lucide="inbox" class="w-5 h-5 text-accent-dynamic"></i> Admin Inbox
+                    </h3>
+                    <p class="text-xs text-zinc-400">Saved locally in your browser (localStorage)</p>
+                </div>
+                <button onclick="closeInboxDrawer()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="inboxList" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+            <div class="pt-4 border-t border-white/10 flex justify-between items-center">
+                <span class="text-xs text-zinc-500">Persistent Backend Ready</span>
+                <button onclick="clearAllMessages()" class="text-xs text-red-400 hover:text-red-300 font-medium">Clear All</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#18181B] border border-amber-500/40 text-sm text-white shadow-2xl flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-accent-dynamic"></i>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        // --- PROJECTS DATA ---
+        const projectsData = [
+            {
+                id: 'bake-bliss',
+                title: 'Bake Bliss Bakery',
+                category: 'UI/UX Case Study & Mobile App',
+                accent: 'from-amber-900/40 to-rose-950/40',
+                icon: 'cake-slice',
+                summary: 'End-to-end mobile ordering experience solving missed phone orders, long wait times, and difficult menu navigation.',
+                problem: 'Bake Bliss Bakery relied solely on phone calls and walk-ins. Customers struggled with difficult navigation, limited product details/prices, complicated ordering, and poor overall visual experience.',
+                process: 'User Research → Problem Framing → Information Architecture → Wireframes → High-Fidelity Prototype (Home, Cake Details, Garlic Bread, My Cart & Checkout Flow).',
+                palette: ['#2B0A0D', '#F97316', '#FFE4CC', '#FFFFFF'],
+                highlights: ['Streamlined 3-tap checkout flow', 'Clear product cards with ratings & prices', 'Real-time cart quantity controls']
+            },
+            {
+                id: 'campusfest',
+                title: 'CampusFest / College Event Connect',
+                category: 'Web App UI Design',
+                accent: 'from-blue-900/40 to-violet-950/40',
+                icon: 'calendar-check',
+                summary: 'A vibrant central portal for students to discover and register for workshops, paper presentations, tech hackathons, and quizzes.',
+                problem: 'Students often missed campus events because announcements were scattered across posters and WhatsApp groups with no central registration tracker.',
+                process: 'Student Survey → Category Grouping (Workshops, Paper Presentation, Tech Hackathon, Quiz, Project Expo) → Responsive Desktop Web UI.',
+                palette: ['#0F172A', '#F59E0B', '#7C3AED', '#F8FAFC'],
+                highlights: ['One-click Register Now cards', 'Visual category filters', 'Clean event date & venue hierarchy']
+            },
+            {
+                id: 'dailygoods',
+                title: 'DailyGoods Furniture Store',
+                category: 'Minimalist E-Commerce Web',
+                accent: 'from-zinc-800/60 to-stone-900/60',
+                icon: 'armchair',
+                summary: 'A sleek split-screen editorial furniture store UI allowing visitors to explore minimal decor and curate personal wishlists.',
+                problem: 'Cluttered furniture websites overwhelm buyers. Users needed a calm, high-contrast layout to evaluate pieces and save favorites.',
+                process: 'Moodboarding → Split-screen Hero Layout → Wishlist interaction design → Product detail showcase.',
+                palette: ['#18181B', '#FFFFFF', '#A3E635', '#E5E7EB'],
+                highlights: ['High-contrast dark/light split layout', 'Instant Add to Wishlist action', 'Store locator integration']
+            },
+            {
+                id: 'fb-redesign',
+                title: 'Facebook Login Redesign',
+                category: 'UI Redesign Concept',
+                accent: 'from-sky-900/40 to-blue-950/40',
+                icon: 'layout',
+                summary: 'A modern, clean split-screen redesign of the classic Facebook login interface focusing on reduced visual noise and better accessibility.',
+                problem: 'The legacy login screen felt dated and cramped on modern widescreens with weak visual hierarchy.',
+                process: 'Heuristic Evaluation → Whitespace Optimization → Rounded input fields → Balanced split visual panel.',
+                palette: ['#1877F2', '#FFFFFF', '#0F172A', '#E2E8F0'],
+                highlights: ['Clear visual focus on Login CTA', 'Modern pill-shaped input borders', 'Accessible contrast ratios']
+            },
+            {
+                id: 'facial-expression',
+                title: 'Facial Expression Detection',
+                category: 'Engineering / AI Project',
+                accent: 'from-emerald-900/40 to-teal-950/40',
+                icon: 'scan-face',
+                summary: 'Computer vision project designed to classify human facial emotions in real time for smart feedback applications.',
+                problem: 'Interactive systems often lack emotional context when responding to users.',
+                process: 'Dataset preparation → Feature extraction → Real-time classification pipeline → Simple status interface.',
+                palette: ['#064E3B', '#10B981', '#0A0A0A', '#ECFDF5'],
+                highlights: ['Real-time detection workflow', 'High-clarity bounding overlay', 'Academic CSE milestone project']
+            },
+            {
+                id: 'car-alert',
+                title: 'Car Alert Detection',
+                category: 'Engineering / Safety Project',
+                accent: 'from-red-900/40 to-amber-950/40',
+                icon: 'car',
+                summary: 'Intelligent alert detection concept engineered to warn drivers promptly during hazardous conditions.',
+                problem: 'Delayed driver awareness leads to avoidable road incidents and fatigue-related risks.',
+                process: 'Requirement Analysis → Trigger Threshold Design → Audio/Visual Alert UX → Prototype Evaluation.',
+                palette: ['#7F1D1D', '#F59E0B', '#0A0A0A', '#FEF2F2'],
+                highlights: ['Instant high-contrast warning state', 'Low-distraction alert design', 'Built with safety-first UX']
+            }
+        ];
+
+        const flyersData = [
+            { title: 'Tech Symposium Flyer', tool: 'Figma', event: 'NEC Annual Tech Fest', grad: 'from-violet-600/30 to-amber-500/20', icon: 'cpu' },
+            { title: 'Cultural Fest Poster', tool: 'Canva', event: 'Campus Celebrations', grad: 'from-rose-600/30 to-orange-500/20', icon: 'music' },
+            { title: 'UI/UX Workshop Invite', tool: 'Figma', event: 'Design Dept Seminar', grad: 'from-amber-500/30 to-yellow-600/20', icon: 'pen-tool' },
+            { title: 'Hackathon Promo Poster', tool: 'Photoshop', event: '24-Hr Coding Sprint', grad: 'from-sky-500/30 to-indigo-600/20', icon: 'code-2' }
+        ];
+
+        const reelScenes = [
+            { title: 'Scene 1: Luxury Gold Intro', sub: 'Warm Kodak LUT • Soft Lens Flare • Beat Drop', progress: '33%' },
+            { title: 'Scene 2: Bridal Necklace Macro', sub: 'Speed Ramp Cut • Sparkle Shimmer SFX', progress: '66%' },
+            { title: 'Scene 3: Brand Logo & CTA Outro', sub: 'Gold Dust Reveal • DaVinci Resolve 4K', progress: '100%' }
+        ];
+        let currentSceneIdx = 0;
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            renderFlyers('All');
+            loadInbox();
+            if (window.lucide) lucide.createIcons();
+        });
+
+        // --- RENDER PROJECTS ---
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            if (!grid) return;
+            grid.innerHTML = projectsData.map(p => `
+                <article onclick="openProjectModal('${p.id}')" class="cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="h-44 bg-gradient-to-br ${p.accent} p-6 flex flex-col justify-between border-b border-white/10 relative overflow-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-black/40 border border-white/15 flex items-center justify-center text-accent-dynamic group-hover:scale-110 transition-transform">
+                            <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200 bg-black/40 px-3 py-1 rounded-full self-start border border-white/10">${p.category}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-accent-dynamic transition-colors">${p.title}</h3>
+                            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">${p.summary}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-white/5">
+                            <div class="flex -space-x-1">
+                                ${p.palette.map(c => `<span class="w-5 h-5 rounded-full border border-white/20" style="background:${c}"></span>`).join('')}
+                            </div>
+                            <span class="text-xs font-semibold text-accent-dynamic flex items-center gap-1">
+                                View Case Study <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- CASE STUDY MODAL ---
+        function openProjectModal(id) {
+            const p = projectsData.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('projectModalContent').innerHTML = `
+                <span class="text-xs uppercase tracking-widest text-accent-dynamic font-semibold">${p.category}</span>
+                <h3 class="font-display font-extrabold text-3xl text-white mt-2">${p.title}</h3>
+                <p class="text-zinc-300 mt-3 leading-relaxed">${p.summary}</p>
+
+                <div class="mt-6 space-y-5">
+                    <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                        <h4 class="font-display font-bold text-white text-sm mb-1.5 flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4 text-accent-dynamic"></i> Problem Statement</h4>
+                        <p class="text-sm text-zinc-400 leading-relaxed">${p.problem}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                        <h4 class="font-display font-bold text-white text-sm mb-1.5 flex items-center gap-2"><i data-lucide="git-branch" class="w-4 h-4 text-violet-400"></i> Design Process</h4>
+                        <p class="text-sm text-zinc-400 leading-relaxed">${p.process}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-white text-sm mb-2">Color Palette</h4>
+                        <div class="flex flex-wrap gap-3">
+                            ${p.palette.map(c => `
+                                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="w-4 h-4 rounded-full border border-white/20" style="background:${c}"></span>
+                                    <span class="font-mono text-xs text-zinc-300">${c}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-white text-sm mb-2">Key UI Highlights</h4>
+                        <ul class="space-y-1.5 text-sm text-zinc-300">
+                            ${p.highlights.map(h => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> ${h}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('modal-open');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('modal-open');
+        }
+
+        // --- RENDER FLYERS ---
+        function renderFlyers(filter = 'All') {
+            document.querySelectorAll('.flyer-filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === filter) {
+                    btn.className = 'flyer-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-accent-dynamic text-[#0A0A0A] transition-all';
+                } else {
+                    btn.className = 'flyer-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition-all';
+                }
+            });
+
+            const items = filter === 'All' ? flyersData : flyersData.filter(f => f.tool === filter);
+            const grid = document.getElementById('flyersGrid');
+            if (!grid) return;
+            grid.innerHTML = items.map(f => `
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="aspect-[4/5] bg-gradient-to-br ${f.grad} p-6 flex flex-col justify-between relative">
+                        <span class="self-end px-2.5 py-1 rounded-full bg-black/50 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-white">${f.tool}</span>
+                        <div class="text-center space-y-3 my-auto">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-black/40 border border-white/20 flex items-center justify-center text-accent-dynamic group-hover:scale-110 transition-transform">
+                                <i data-lucide="${f.icon}" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-white leading-tight">${f.title}</h3>
+                            <p class="text-xs text-zinc-200">${f.event}</p>
+                        </div>
+                        <div class="text-center text-[10px] uppercase tracking-widest text-white/70 border-t border-white/15 pt-3">
+                            Designed by Janani R
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- VIDEO REEL MODAL ---
+        function openVideoModal() {
+            const modal = document.getElementById('videoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('modal-open');
+        }
+
+        function cycleReelScene() {
+            currentSceneIdx = (currentSceneIdx + 1) % reelScenes.length;
+            const s = reelScenes[currentSceneIdx];
+            document.getElementById('reelSceneText').textContent = s.title;
+            document.getElementById('reelSubText').textContent = s.sub;
+            document.getElementById('reelProgress').style.width = s.progress;
+        }
+
+        // --- PHOTO UPLOAD PREVIEW ---
+        function handlePhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = document.getElementById('profileImagePreview');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                document.getElementById('profilePlaceholder').classList.add('hidden');
+                showToast('Profile photo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- THEME ACCENT SWITCHER ---
+        function setThemeAccent(color, soft, glow, label) {
+            const root = document.documentElement;
+            root.style.setProperty('--bg-60', '#0A0A0A');
+            root.style.setProperty('--surface-30', '#141414');
+            root.style.setProperty('--accent-10', color);
+            root.style.setProperty('--accent-color', color);
+            root.style.setProperty('--accent-soft', soft);
+            root.style.setProperty('--accent-glow', glow);
+            showToast(`Accent theme switched to ${label}`);
+        }
+
+        // --- RESUME DOWNLOAD ---
+        function downloadResumeSummary() {
+            const text = `JANANI R\nUI/UX Designer & Content Creator\nB.E. CSE (2024-2028) - Nandha Engineering College (CGPA: 8.5)\nPhone: +91 7200922024 | Email: rjananijanani3@gmail.com\nLocation: Tirupur - 641601, Tamil Nadu\n\nEXPERIENCE:\n- UI/UX Design Intern (14 Days) - Bhogan mediaSoft\n- Freelance Content Creator & AI Marketing Producer - Jewellery Shop (Present)\n\nSKILLS:\nFigma, Canva, Photoshop, DaVinci Resolve, Premiere Pro, CapCut, InShot, AI Tools Editing, Color Theory`;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Janani_R_UI_UX_Resume.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Resume summary downloaded!');
+        }
+
+        // --- LOCALSTORAGE BACKEND & ADMIN INBOX ---
+        const STORAGE_KEY = 'janani_portfolio_inquiries_v1';
+
+        function getMessages() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+            catch { return []; }
+        }
+
+        function saveMessages(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            loadInbox();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const msg = {
+                id: Date.now(),
+                name: document.getElementById('contactName').value.trim(),
+                email: document.getElementById('contactEmail').value.trim(),
+                type: document.getElementById('contactType').value,
+                message: document.getElementById('contactMessage').value.trim(),
+                date: new Date().toLocaleString()
+            };
+            const list = getMessages();
+            list.unshift(msg);
+            saveMessages(list);
+            e.target.reset();
+            showToast('Message sent & saved to Admin Inbox!');
+        }
+
+        function loadInbox() {
+            const list = getMessages();
+            document.getElementById('inboxBadge').textContent = list.length;
+            const container = document.getElementById('inboxList');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-zinc-500 text-sm">No messages yet. Submit the Contact Form to test your backend inbox!</div>`;
+                return;
+            }
+            container.innerHTML = list.map(m => `
+                <div class="p-4 rounded-2xl bg-[#18181B] border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-white text-sm">${m.name}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">${m.type}</span>
+                    </div>
+                    <p class="text-xs text-zinc-400">${m.email}</p>
+                    <p class="text-sm text-zinc-200 leading-relaxed pt-1">${m.message}</p>
+                    <div class="flex items-center justify-between text-[10px] text-zinc-500 pt-2 border-t border-white/5">
+                        <span>${m.date}</span>
+                        <button onclick="deleteMessage(${m.id})" class="text-red-400 hover:underline">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteMessage(id) {
+            saveMessages(getMessages().filter(m => m.id !== id));
+            showToast('Message deleted');
+        }
+
+        function clearAllMessages() {
+            saveMessages([]);
+            showToast('Inbox cleared');
+        }
+
+        function openInboxDrawer() { document.getElementById('inboxDrawer').classList.remove('hidden'); }
+        function closeInboxDrawer() { document.getElementById('inboxDrawer').classList.add('hidden'); }
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = text;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+    </script>
+</body>
+</html>
